@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ur">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideGear Pro - Helmets &amp; Biking Gear</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+        * { font-family: 'Poppins', sans-serif; }
+        html, body { height: 100%; }
+        body { background-color: #f8f9fa; }
+        .gradient-primary { background: linear-gradient(135deg, #d32f2f 0%, #ff6f00 100%); }
+        .gradient-secondary { background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); }
+        .sidebar-active { background-color: #d32f2f; color: white; }
+        .product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(211, 47, 47, 0.15); }
+        .badge-new { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .search-bar { background: white; border: 2px solid #e0e0e0; }
+        .search-bar:focus-within { border-color: #d32f2f; }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50"><!-- HEADER -->
+  <header class="gradient-primary text-white sticky top-0 z-50 shadow-lg">
+   <div class="max-w-full px-4 py-4">
+    <div class="flex items-center justify-between">
+     <div class="flex items-center gap-3"><button id="sidebar-toggle" class="p-2 hover:bg-red-700 rounded-lg transition"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+      <div class="flex items-center gap-2"><i data-lucide="shield" class="w-8 h-8"></i> <span class="font-bold text-xl">RideGear Pro</span>
+      </div>
+     </div>
+     <div class="flex-1 mx-8 max-w-md">
+      <div class="search-bar flex items-center rounded-lg overflow-hidden"><input type="text" placeholder="ہیلمیٹ یا گیئر تلاش کریں..." class="flex-1 px-4 py-2 text-gray-800 outline-none placeholder-gray-500"> <button class="px-4 py-2 bg-red-700 hover:bg-red-800 transition"> <i data-lucide="search" class="w-5 h-5"></i> </button>
+      </div>
+     </div>
+     <div class="flex items-center gap-4"><button class="p-2 hover:bg-red-700 rounded-lg transition relative"> <i data-lucide="heart" class="w-6 h-6"></i> <span class="absolute top-1 right-1 bg-white text-red-600 w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">0</span> </button> <button class="p-2 hover:bg-red-700 rounded-lg transition relative"> <i data-lucide="shopping-cart" class="w-6 h-6"></i> <span class="absolute top-1 right-1 bg-white text-red-600 w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">0</span> </button> <button class="p-2 hover:bg-red-700 rounded-lg transition"> <i data-lucide="user" class="w-6 h-6"></i> </button>
+     </div>
+    </div>
+   </div><!-- Navigation Menu -->
+   <div class="bg-red-700 bg-opacity-80 backdrop-blur px-4 py-2">
+    <div class="max-w-full flex gap-8"><button class="flex items-center gap-2 px-4 py-2 hover:bg-red-800 rounded transition nav-item" data-category="all"> <i data-lucide="home" class="w-4 h-4"></i> <span>ہوم</span> </button> <button class="flex items-center gap-2 px-4 py-2 hover:bg-red-800 rounded transition nav-item" data-category="helmets"> <i data-lucide="shield" class="w-4 h-4"></i> <span>ہیلمیٹس</span> </button> <button class="flex items-center gap-2 px-4 py-2 hover:bg-red-800 rounded transition nav-item" data-category="gear"> <i data-lucide="package" class="w-4 h-4"></i> <span>بائیکنگ گیئر</span> </button> <button class="flex items-center gap-2 px-4 py-2 hover:bg-red-800 rounded transition nav-item" data-category="accessories"> <i data-lucide="zap" class="w-4 h-4"></i> <span>ایکسیسریز</span> </button> <button class="flex items-center gap-2 px-4 py-2 hover:bg-red-800 rounded transition nav-item"> <i data-lucide="phone" class="w-4 h-4"></i> <span>رابطہ</span> </button>
+    </div>
+   </div>
+  </header>
+  <div class="flex h-full"><!-- SIDEBAR -->
+   <aside id="sidebar" class="w-64 gradient-secondary text-white shadow-lg overflow-y-auto transition-transform duration-300 transform -translate-x-full md:translate-x-0 md:w-56 fixed md:relative h-screen md:h-auto z-40 pt-4">
+    <div class="px-4 mb-6">
+     <h3 class="text-lg font-bold mb-4 flex items-center gap-2"><i data-lucide="filter" class="w-5 h-5"></i> فلٹرز</h3>
+    </div><!-- Helmet Types Filter -->
+    <div class="px-4 mb-6">
+     <h4 class="font-semibold mb-3 text-red-400 flex items-center gap-2"><i data-lucide="shield" class="w-4 h-4"></i> ہیلمیٹ کی اقسام</h4>
+     <div class="space-y-2"><label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" checked class="filter-check" value="full-face"> <span>مکمل چہرہ</span> </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" checked class="filter-check" value="half"> <span>آدھا ہیلمیٹ</span> </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" checked class="filter-check" value="modular"> <span>ماڈیولر</span> </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" checked class="filter-check" value="open-face"> <span>کھلا چہرہ</span> </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" checked class="filter-check" value="off-road"> <span>آف روڈ</span> </label>
+     </div>
+    </div><!-- Price Range Filter -->
+    <div class="px-4 mb-6">
+     <h4 class="font-semibold mb-3 text-red-400 flex items-center gap-2"><i data-lucide="tag" class="w-4 h-4"></i> قیمت کی رینج</h4>
+     <div class="space-y-2"><label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="price-filter" value="budget"> <span>5,000 سے 15,000</span> </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="price-filter" value="mid"> <span>15,000 سے 35,000</span> </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="price-filter" value="premium"> <span>35,000 سے اوپر</span> </label>
+     </div>
+    </div><!-- Brand Filter -->
+    <div class="px-4 mb-6">
+     <h4 class="font-semibold mb-3 text-red-400 flex items-center gap-2"><i data-lucide="star" class="w-4 h-4"></i> برانڈ</h4>
+     <div class="space-y-2"><label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="brand-filter" value="vega"> Vega </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="brand-filter" value="hjc"> HJC </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="brand-filter" value="arai"> Arai </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="brand-filter" value="agv"> AGV </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="brand-filter" value="ls2"> LS2 </label>
+     </div>
+    </div><!-- Rating Filter -->
+    <div class="px-4 mb-6">
+     <h4 class="font-semibold mb-3 text-red-400 flex items-center gap-2"><i data-lucide="star" class="w-4 h-4"></i> ریٹنگ</h4>
+     <div class="space-y-2"><label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="rating-filter" value="5"> <span>⭐⭐⭐⭐⭐ 5 ستارے</span> </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="rating-filter" value="4"> <span>⭐⭐⭐⭐ 4+ ستارے</span> </label> <label class="flex items-center gap-2 cursor-pointer hover:text-red-400 transition"> <input type="checkbox" class="rating-filter" value="3"> <span>⭐⭐⭐ 3+ ستارے</span> </label>
+     </div>
+    </div>
+    <div class="px-4"><button class="w-full bg-red-600 hover:bg-red-700 py-2 rounded-lg transition font-semibold flex items-center justify-center gap-2"> <i data-lucide="rotate-ccw" class="w-4 h-4"></i> فلٹرز صاف کریں </button>
+    </div>
+   </aside><!-- MAIN CONTENT -->
+   <main class="flex-1 overflow-y-auto md:ml-0"><!-- HERO SECTION -->
+    <section class="gradient-primary text-white py-12 px-4">
+     <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between">
+       <div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">RideGear Pro</h1>
+        <p class="text-xl mb-6 text-red-100">پاکستان میں بہترین ہیلمیٹس اور بائیکنگ گیئر</p>
+        <div class="flex gap-4"><button class="bg-white text-red-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition flex items-center gap-2"> <i data-lucide="shopping-bag" class="w-5 h-5"></i> ابھی خریدیں </button> <button class="border-2 border-white text-white px-6 py-3 rounded-lg font-bold hover:bg-white hover:text-red-600 transition flex items-center gap-2"> <i data-lucide="info" class="w-5 h-5"></i> مزید جانیں </button>
+        </div>
+       </div>
+       <div class="hidden md:block text-6xl">
+        🏍️
+       </div>
+      </div>
+     </div>
+    </section><!-- PRODUCTS SECTION -->
+    <section class="py-12 px-4">
+     <div class="max-w-7xl mx-auto">
+      <div class="mb-8">
+       <h2 class="text-3xl font-bold text-gray-800 mb-2 flex items-center gap-2"><i data-lucide="grid" class="w-8 h-8 text-red-600"></i> تمام پروڈکٹس</h2>
+       <p class="text-gray-600">ہزاروں قسم کے ہیلمیٹس اور گیئر سے چنیں</p>
+      </div><!-- Sort Options -->
+      <div class="mb-6 flex gap-4 items-center flex-wrap"><span class="text-gray-600 font-semibold">ترتیب دیں:</span> <button class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition font-semibold sort-btn" data-sort="popular"> مشہور </button> <button class="px-4 py-2 bg-white text-gray-700 border-2 border-gray-300 rounded-lg hover:border-red-600 transition sort-btn" data-sort="price-low"> قیمت: کم سے زیادہ </button> <button class="px-4 py-2 bg-white text-gray-700 border-2 border-gray-300 rounded-lg hover:border-red-600 transition sort-btn" data-sort="price-high"> قیمت: زیادہ سے کم </button> <button class="px-4 py-2 bg-white text-gray-700 border-2 border-gray-300 rounded-lg hover:border-red-600 transition sort-btn" data-sort="rating"> ریٹنگ </button>
+      </div><!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Products will be generated here -->
+      </div>
+     </div>
+    </section><!-- FEATURES SECTION -->
+    <section class="bg-white py-12 px-4">
+     <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">ہماری خصوصیات</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+       <div class="text-center p-6 hover:shadow-lg rounded-lg transition"><i data-lucide="truck" class="w-12 h-12 text-red-600 mx-auto mb-4"></i>
+        <h3 class="font-bold text-lg mb-2">تیز ترسیل</h3>
+        <p class="text-gray-600">پاکستان بھر میں 2-3 دن میں ڈیلیوری</p>
+       </div>
+       <div class="text-center p-6 hover:shadow-lg rounded-lg transition"><i data-lucide="shield-check" class="w-12 h-12 text-red-600 mx-auto mb-4"></i>
+        <h3 class="font-bold text-lg mb-2">اصل پروڈکٹ</h3>
+        <p class="text-gray-600">100% اصل اور معیاری پروڈکٹس</p>
+       </div>
+       <div class="text-center p-6 hover:shadow-lg rounded-lg transition"><i data-lucide="undo-2" class="w-12 h-12 text-red-600 mx-auto mb-4"></i>
+        <h3 class="font-bold text-lg mb-2">سہل واپسی</h3>
+        <p class="text-gray-600">30 دن کی واپسی کی ضمانت</p>
+       </div>
+       <div class="text-center p-6 hover:shadow-lg rounded-lg transition"><i data-lucide="headphones" class="w-12 h-12 text-red-600 mx-auto mb-4"></i>
+        <h3 class="font-bold text-lg mb-2">24/7 سپورٹ</h3>
+        <p class="text-gray-600">ہمیشہ آپ کی خدمت میں موجود</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- TESTIMONIALS SECTION -->
+    <section class="py-12 px-4 bg-gray-100">
+     <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">گاہکوں کی رائے</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+       <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+        </div>
+        <p class="text-gray-700 mb-4">"بہترین کوالٹی اور سروس! میرا ہیلمیٹ بالکل نیا اور محفوظ ہے۔"</p>
+        <p class="font-bold text-gray-800">احمد علی</p>
+        <p class="text-sm text-gray-600">کراچی سے</p>
+       </div>
+       <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+        </div>
+        <p class="text-gray-700 mb-4">"تیز ڈیلیوری اور بہت اچھی قیمتیں۔ دوبارہ ضرور خریدوں گا!"</p>
+        <p class="font-bold text-gray-800">فاطمہ خان</p>
+        <p class="text-sm text-gray-600">لاہور سے</p>
+       </div>
+       <div class="bg-white p-6 rounded-lg shadow-md">
+        <div class="flex items-center gap-2 mb-3"><span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+        </div>
+        <p class="text-gray-700 mb-4">"اصل پروڈکٹ ملے ہیں۔ بہت زیادہ خوش ہوں میں اس سے۔"</p>
+        <p class="font-bold text-gray-800">محمد حسن</p>
+        <p class="text-sm text-gray-600">اسلام آباد سے</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- NEWSLETTER SECTION -->
+    <section class="gradient-primary text-white py-12 px-4">
+     <div class="max-w-2xl mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-4">ہماری خبریں وصول کریں</h2>
+      <p class="text-red-100 mb-6">سب سے پہلے نئے پروڈکٹس اور خصوصی آفرز کے بارے میں جانیں</p>
+      <div class="flex gap-2"><input type="email" placeholder="اپنی ای میل درج کریں..." class="flex-1 px-4 py-3 rounded-lg outline-none text-gray-800 placeholder-gray-500"> <button class="bg-white text-red-600 px-6 py-3 rounded-lg font-bold hover:bg-gray-100 transition"> سبسکریب کریں </button>
+      </div>
+     </div>
+    </section><!-- FOOTER -->
+    <footer class="gradient-secondary text-white py-12 px-4">
+     <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+       <div>
+        <div class="flex items-center gap-2 mb-4"><i data-lucide="shield" class="w-6 h-6 text-red-500"></i> <span class="font-bold text-lg">RideGear Pro</span>
+        </div>
+        <p class="text-gray-400 text-sm">پاکستان میں بہترین ہیلمیٹس اور بائیکنگ گیئر فراہم کنندہ</p>
+       </div>
+       <div>
+        <h4 class="font-bold mb-4 text-red-400">فوری لنکس</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+         <li><a href="#" class="hover:text-red-400 transition">ہوم</a></li>
+         <li><a href="#" class="hover:text-red-400 transition">پروڈکٹس</a></li>
+         <li><a href="#" class="hover:text-red-400 transition">بارے میں</a></li>
+         <li><a href="#" class="hover:text-red-400 transition">رابطہ</a></li>
+        </ul>
+       </div>
+       <div>
+        <h4 class="font-bold mb-4 text-red-400">کیٹیگریز</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+         <li><a href="#" class="hover:text-red-400 transition">ہیلمیٹس</a></li>
+         <li><a href="#" class="hover:text-red-400 transition">بائیکنگ گیئر</a></li>
+         <li><a href="#" class="hover:text-red-400 transition">ایکسیسریز</a></li>
+         <li><a href="#" class="hover:text-red-400 transition">محفوظ سامان</a></li>
+        </ul>
+       </div>
+       <div>
+        <h4 class="font-bold mb-4 text-red-400">رابطہ کریں</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+         <li class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-red-500"></i> +92-300-1234567</li>
+         <li class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-red-500"></i> info@ridegear.pk</li>
+         <li class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i> کراچی، پاکستان</li>
+        </ul>
+       </div>
+      </div>
+      <div class="border-t border-gray-700 pt-8">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <div>
+         <h4 class="font-bold mb-4 text-red-400">سوشل میڈیا</h4>
+         <div class="flex gap-4"><a href="#" class="w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition"> <i data-lucide="facebook" class="w-5 h-5"></i> </a> <a href="#" class="w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition"> <i data-lucide="instagram" class="w-5 h-5"></i> </a> <a href="#" class="w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition"> <i data-lucide="twitter" class="w-5 h-5"></i> </a> <a href="#" class="w-10 h-10 bg-red-600 hover:bg-red-700 rounded-full flex items-center justify-center transition"> <i data-lucide="youtube" class="w-5 h-5"></i> </a>
+         </div>
+        </div>
+        <div>
+         <h4 class="font-bold mb-4 text-red-400">ادائیگی کے طریقے</h4>
+         <div class="flex gap-2">
+          <div class="bg-white text-gray-800 px-3 py-2 rounded font-semibold text-sm">
+           JazzCash
+          </div>
+          <div class="bg-white text-gray-800 px-3 py-2 rounded font-semibold text-sm">
+           EasyPaisa
+          </div>
+          <div class="bg-white text-gray-800 px-3 py-2 rounded font-semibold text-sm">
+           Bank Transfer
+          </div>
+          <div class="bg-white text-gray-800 px-3 py-2 rounded font-semibold text-sm">
+           Cash on Delivery
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
+        <p>© 2024 RideGear Pro. تمام حقوق محفوظ ہیں۔ | <a href="#" class="hover:text-red-400">رازداری کی پالیسی</a> | <a href="#" class="hover:text-red-400">شرائط و ضوابط</a></p>
+       </div>
+      </div>
+     </div>
+    </footer>
+   </main>
+  </div>
+  <script>
+        lucide.createIcons();
+
+        // Product Database
+        const products = [
+            // Full Face Helmets
+            { id: 1, name: 'Vega Crux RF Full Face', type: 'helmets', subtype: 'full-face', price: 22000, rating: 4.8, reviews: 234, brand: 'vega', image: '🟥', color: 'سرخ', category: 'helmets' },
+            { id: 2, name: 'HJC i70 Evo', type: 'helmets', subtype: 'full-face', price: 28000, rating: 4.9, reviews: 456, brand: 'hjc', image: '🟦', color: 'نیلا', category: 'helmets' },
+            { id: 3, name: 'AGV K1 Pro', type: 'helmets', subtype: 'full-face', price: 45000, rating: 5.0, reviews: 789, brand: 'agv', image: '🟩', color: 'سبز', category: 'helmets' },
+            { id: 4, name: 'Arai Corsair-X', type: 'helmets', subtype: 'full-face', price: 52000, rating: 4.9, reviews: 654, brand: 'arai', image: '⬛', color: 'سیاہ', category: 'helmets' },
+            
+            // Half Face Helmets
+            { id: 5, name: 'Vega Cliff', type: 'helmets', subtype: 'half', price: 12000, rating: 4.5, reviews: 123, brand: 'vega', image: '🟨', color: 'پیلا', category: 'helmets' },
+            { id: 6, name: 'HJC IS-33', type: 'helmets', subtype: 'half', price: 15000, rating: 4.6, reviews: 234, brand: 'hjc', image: '🟪', color: 'جامنی', category: 'helmets' },
+            { id: 7, name: 'LS2 FF353', type: 'helmets', subtype: 'half', price: 18000, rating: 4.4, reviews: 156, brand: 'ls2', image: '🟧', color: 'نارنجی', category: 'helmets' },
+            { id: 8, name: 'AGV K3', type: 'helmets', subtype: 'half', price: 24000, rating: 4.7, reviews: 345, brand: 'agv', image: '🟥', color: 'سرخ', category: 'helmets' },
+            
+            // Modular Helmets
+            { id: 9, name: 'Vega Eclipse', type: 'helmets', subtype: 'modular', price: 28000, rating: 4.7, reviews: 289, brand: 'vega', image: '🟦', color: 'نیلا', category: 'helmets' },
+            { id: 10, name: 'HJC i90', type: 'helmets', subtype: 'modular', price: 32000, rating: 4.8, reviews: 412, brand: 'hjc', image: '⬛', color: 'سیاہ', category: 'helmets' },
+            { id: 11, name: 'AGV Sportmodular', type: 'helmets', subtype: 'modular', price: 48000, rating: 4.9, reviews: 534, brand: 'agv', image: '🟩', color: 'سبز', category: 'helmets' },
+            { id: 12, name: 'Arai Renegade-V', type: 'helmets', subtype: 'modular', price: 56000, rating: 5.0, reviews: 678, brand: 'arai', image: '🟥', color: 'سرخ', category: 'helmets' },
+            
+            // Open Face Helmets
+            { id: 13, name: 'Vega Buddy', type: 'helmets', subtype: 'open-face', price: 8000, rating: 4.2, reviews: 87, brand: 'vega', image: '🟨', color: 'پیلا', category: 'helmets' },
+            { id: 14, name: 'HJC IS-33 II', type: 'helmets', subtype: 'open-face', price: 11000, rating: 4.3, reviews: 145, brand: 'hjc', image: '🟪', color: 'جامنی', category: 'helmets' },
+            { id: 15, name: 'LS2 OF570', type: 'helmets', subtype: 'open-face', price: 13000, rating: 4.4, reviews: 198, brand: 'ls2', image: '🟧', color: 'نارنجی', category: 'helmets' },
+            { id: 16, name: 'AGV Streamline', type: 'helmets', subtype: 'open-face', price: 19000, rating: 4.5, reviews: 267, brand: 'agv', image: '🟥', color: 'سرخ', category: 'helmets' },
+            
+            // Off-Road Helmets
+            { id: 17, name: 'Vega Off-Road Pro', type: 'helmets', subtype: 'off-road', price: 16000, rating: 4.6, reviews: 203, brand: 'vega', image: '⬛', color: 'سیاہ', category: 'helmets' },
+            { id: 18, name: 'HJC CL-X7', type: 'helmets', subtype: 'off-road', price: 19000, rating: 4.7, reviews: 289, brand: 'hjc', image: '🟨', color: 'پیلا', category: 'helmets' },
+            { id: 19, name: 'AGV AX-8', type: 'helmets', subtype: 'off-road', price: 35000, rating: 4.8, reviews: 421, brand: 'agv', image: '🟩', color: 'سبز', category: 'helmets' },
+            { id: 20, name: 'LS2 MX437', type: 'helmets', subtype: 'off-road', price: 22000, rating: 4.6, reviews: 312, brand: 'ls2', image: '🟦', color: 'نیلا', category: 'helmets' },
+            
+            // Biking Gear
+            { id: 21, name: 'Riding Gloves Pro', type: 'gear', subtype: 'gloves', price: 3500, rating: 4.4, reviews: 145, brand: 'vega', image: '🧤', category: 'gear' },
+            { id: 22, name: 'Leather Jacket', type: 'gear', subtype: 'jacket', price: 8500, rating: 4.7, reviews: 234, brand: 'hjc', image: '🧥', category: 'gear' },
+            { id: 23, name: 'Racing Suit', type: 'gear', subtype: 'suit', price: 15000, rating: 4.8, reviews: 312, brand: 'agv', image: '👕', category: 'gear' },
+            { id: 24, name: 'Riding Boots', type: 'gear', subtype: 'boots', price: 5500, rating: 4.5, reviews: 189, brand: 'arai', image: '👢', category: 'gear' },
+            { id: 25, name: 'Knee Pads', type: 'gear', subtype: 'pads', price: 2000, rating: 4.3, reviews: 98, brand: 'vega', image: '🛡️', category: 'gear' },
+            { id: 26, name: 'Elbow Guards', type: 'gear', subtype: 'guards', price: 2500, rating: 4.4, reviews: 112, brand: 'ls2', image: '🛡️', category: 'gear' },
+            { id: 27, name: 'Back Protector', type: 'gear', subtype: 'protector', price: 4000, rating: 4.6, reviews: 167, brand: 'hjc', image: '🛡️', category: 'gear' },
+            { id: 28, name: 'Neck Brace', type: 'gear', subtype: 'brace', price: 3000, rating: 4.5, reviews: 134, brand: 'agv', image: '💪', category: 'gear' },
+            
+            // Accessories
+            { id: 29, name: 'Helmet Visor', type: 'accessories', subtype: 'visor', price: 1500, rating: 4.2, reviews: 76, brand: 'vega', image: '🔍', category: 'accessories' },
+            { id: 30, name: 'Reflective Tape', type: 'accessories', subtype: 'tape', price: 800, rating: 4.1, reviews: 54, brand: 'hjc', image: '⚡', category: 'accessories' },
+            { id: 31, name: 'Helmet Lock', type: 'accessories', subtype: 'lock', price: 2000, rating: 4.3, reviews: 89, brand: 'ls2', image: '🔐', category: 'accessories' },
+            { id: 32, name: 'Anti-Fog Spray', type: 'accessories', subtype: 'spray', price: 1200, rating: 4.4, reviews: 67, brand: 'agv', image: '💨', category: 'accessories' },
+        ];
+
+        let filteredProducts = [...products];
+        let cart = [];
+
+        // Render Products
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = filteredProducts.map(p => `
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition">
+                    <div class="bg-gradient-to-br from-red-100 to-orange-100 h-40 flex items-center justify-center text-6xl relative">
+                        ${p.image}
+                        <span class="absolute top-2 right-2 bg-red-600 text-white px-2 py-1 rounded text-xs font-bold">نیا</span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-800 text-sm mb-1">${p.name}</h3>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-yellow-400 text-sm">⭐ ${p.rating}</span>
+                            <span class="text-gray-500 text-xs">(${p.reviews})</span>
+                        </div>
+                        <div class="mb-3">
+                            <span class="text-red-600 font-bold text-lg">Rs. ${p.price.toLocaleString()}</span>
+                            <span class="text-gray-500 line-through text-sm ml-2">Rs. ${(p.price * 1.2).toLocaleString()}</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button class="flex-1 bg-red-600 hover:bg-red-700 text-white py-2 rounded transition font-semibold flex items-center justify-center gap-1 text-sm add-to-cart" data-id="${p.id}">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                شامل کریں
+                            </button>
+                            <button class="flex-1 border-2 border-gray-300 hover:border-red-600 text-gray-700 py-2 rounded transition font-semibold flex items-center justify-center gap-1 text-sm">
+                                <i data-lucide="heart" class="w-4 h-4"></i>
+                                پسند
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Sidebar Toggle
+        document.getElementById('sidebar-toggle').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+
+        // Initial Render
+        renderProducts();
+
+        // Add to Cart
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('.add-to-cart')) {
+                const id = parseInt(e.target.closest('.add-to-cart').dataset.id);
+                const product = products.find(p => p.id === id);
+                cart.push(product);
+                document.querySelector('[data-lucide="shopping-cart"]')?.parentElement?.parentElement?.querySelector('.w-5')?.parentElement?.textContent;
+                alert(product.name + ' شامل ہو گیا!');
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9feadf7647800b96',t:'MTc3OTI3NTE5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
